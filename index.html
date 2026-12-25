@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#071b19">
+  <meta name="description" content="Badminton Arena - game badminton 3D untuk Android dan browser.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>Badminton Arena 3D</title>
+</head>
+<body>
+  <main id="app">
+    <canvas id="game"></canvas>
+    <header class="top">
+      <div class="brand"><span class="brand-mark">B</span><span>BADMINTON <b>ARENA</b><small>3D SPORTS SIMULATOR</small></span></div>
+      <div class="score">
+        <div><small>YOU</small><strong id="scoreYou">0</strong></div>
+        <i>:</i>
+        <div><small>CPU</small><strong id="scoreCpu">0</strong></div>
+      </div>
+      <button id="pause" class="round-btn" aria-label="Pause">Ⅱ</button>
+    </header>
+
+    <section class="match-info">
+      <span id="modeLabel">SINGLES • FRIENDLY</span>
+      <span id="rallyLabel">READY</span>
+    </section>
+
+    <section class="menu-screen" id="startScreen">
+      <div class="menu-card">
+        <div class="eyebrow">WELCOME TO THE COURT</div>
+        <h1>BADMINTON<br><em>ARENA</em></h1>
+        <p>Rasakan pertandingan badminton 3D dari sudut pandang pemain.</p>
+        <div class="select-row">
+          <label>TINGKAT AI
+            <select id="difficulty">
+              <option value="easy">Beginner</option>
+              <option value="normal" selected>Pro</option>
+              <option value="hard">Champion</option>
+            </select>
+          </label>
+          <label>GRAFIS
+            <select id="graphics">
+              <option value="high">High</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="low">Performance</option>
+            </select>
+          </label>
+        </div>
+        <button id="play" class="primary">MULAI PERTANDINGAN <span>→</span></button>
+        <button id="install" class="install-btn hidden">＋ INSTALL DI HP</button>
+        <div class="menu-foot">OFFLINE READY AFTER FIRST LOAD • PWA</div>
+      </div>
+    </section>
+
+    <section class="overlay hidden" id="pauseScreen">
+      <div class="dialog">
+        <div class="eyebrow">MATCH CONTROL</div><h2>PAUSED</h2>
+        <button id="resume" class="primary">LANJUTKAN</button>
+        <button id="restart" class="ghost">ULANGI PERTANDINGAN</button>
+        <button id="home" class="ghost">MENU UTAMA</button>
+      </div>
+    </section>
+
+    <section class="overlay hidden" id="resultScreen">
+      <div class="dialog">
+        <div class="eyebrow">MATCH RESULT</div><h2 id="resultTitle">YOU WIN!</h2>
+        <p id="resultText">21 - 18</p>
+        <button id="again" class="primary">MAIN LAGI</button>
+        <button id="resultHome" class="ghost">MENU UTAMA</button>
+      </div>
+    </section>
+
+    <div class="hud">
+      <div class="joystick" id="joystick">
+        <span class="j-up">▲</span><span class="j-down">▼</span><span class="j-left">◀</span><span class="j-right">▶</span>
+        <div class="joy-knob" id="joyKnob"></div>
+        <b>MOVE</b>
+      </div>
+      <div class="action-pad">
+        <button class="shot lob" data-shot="lob"><span>↟</span>LOB</button>
+        <button class="shot smash" data-shot="smash"><span>ϟ</span>SMASH</button>
+        <button class="shot drop" data-shot="drop"><span>↓</span>DROP</button>
+        <button class="shot hit" data-shot="clear"><span>◆</span>HIT</button>
+        <button class="shot net" data-shot="net"><span>⌁</span>NET</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">TAP START TO PLAY</div>
+    <div class="bottom-note">MOVE • POSITION • TIME YOUR SHOT</div>
+    <div class="loading" id="loading"><div class="loader"></div><span>MEMBANGUN LAPANGAN 3D...</span></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
